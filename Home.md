@@ -23,6 +23,7 @@ Stage 1 - installing OTA firmware to your device
 	You then need to erase and flash these there file to your device as follows, I assume here you have esptool.py installed and know how to put you device into flash mode:-
 
 	esptool.py -p /dev/cu.usbserial erase_flash
+
 	esptool.py -p /dev/cu.usbserial --baud 230400 write_flash -fs 8m -fm dout -ff 40m 0x2000 otaboot.bin 0x0 rboot.bin 0x1000 blank_config.bin
 
 
