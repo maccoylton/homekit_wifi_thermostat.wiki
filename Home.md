@@ -1,30 +1,31 @@
 Welcome to the homekit_wifi_thermostat wiki!
 
-OTA Instructions
+# OTA Instructions
 
 This accessory firmware uses an over the air mechanism (OTA) to download and install pre-compiled firmware directly to your device from GitHb
 
-The OTA mechanism was created by HomeACessoryKid, I’ve included some quick start instructions below, but if you want to know how it works and see the source code it can be found here:- https://github.com/HomeACcessoryKid/ota
+The OTA mechanism was created by @HomeACessoryKid, I’ve included some quick start instructions below, but if you want to know how it works and see the source code it can be found here:- https://github.com/HomeACcessoryKid/life-cycle-manager
 
+# Installing pre-built firmware OTA
 
-Installing pre-built firmware OTA
+The simplest way to get up and running involves two stages:-
 
-The simplest way to get up and running involves two stages:- 
 * Stage 1 - flashing the OTA firmware to your device
 * Stage 2 - connecting the device to your WiFi and telling it to flash the accessory firmware form GitHub
 
-Stage 1 - installing OTA firmware to your device
 
-	To install the OTA firmware we need to download three pre-build files as follows:- 
+## Stage 1 - installing OTA firmware to your device
 
-* otaboot.bin file from here:- https://github.com/HomeACcessoryKid/ota/releases/
-* blank_config.bin and rboot.bin from here:- https://github.com/SuperHouse/esp-open-rtos/tree/master/bootloader/firmware_prebuilt
+To install the OTA firmware we need to download bootloader from the latest release:-
+* bootloader.bin from here:- https://github.com/maccoylton/esp-homekit-sonoff-mini/releases
 
-	You then need to erase and flash these there file to your device as follows, I assume here you have esptool.py installed and know how to put you device into flash mode:-
+NOTE at this time we have been unable flash our bootlader using the Sonoff DIY mode, instead it requires a physical connection, which can be done either by soldering or by making a flashing jig. 
 
-	esptool.py -p /dev/cu.usbserial erase_flash
+You then need to erase and flash this file to your device as follows, I assume here you have esptool.py installed and know how to put you device into flash mode:- 
 
-	esptool.py -p /dev/cu.usbserial --baud 230400 write_flash -fs 8m -fm dout -ff 40m 0x2000 otaboot.bin 0x0 rboot.bin 0x1000 blank_config.bin
+`esptool.py -p /dev/cu.usbserial erase_flash `
+
+`esptool.py -p /dev/cu.usbserial --baud 230400 write_flash -fs 8m -fm dout -ff 40m 0x0 bootloaer.bin`
 
 
 Stage 2 - connecting the device to your WiFi and telling it to flash the accessory firmware from GitHub
